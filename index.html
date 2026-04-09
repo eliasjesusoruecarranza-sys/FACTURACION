@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación Dinámica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="no-print main-container">
+    <h2>Generador de Factura</h2>
+    <form id="datos-cliente">
+        <div class="form-group">
+            <input type="text" id="nombre-cliente" placeholder="Nombre del Cliente" required>
+            <input type="text" id="ruc-cliente" placeholder="RUC o CI" required>
+            <input type="date" id="fecha-factura" required>
+        </div>
+    </form>
+
+    <table id="tabla-productos">
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th>Cantidad</th>
+                <th>Precio</th>
+                <th>Subtotal</th>
+                <th class="no-print">Acción</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-tabla">
+            </tbody>
+    </table>
+
+    <div class="controles no-print">
+        <button type="button" onclick="agregarFila()" class="btn-add">+ Agregar Producto</button>
+        <button type="button" onclick="window.print()" class="btn-print">🖨️ Imprimir Factura (PDF)</button>
+    </div>
+</div>
+
+<div id="factura" class="print-only">
+    <div class="factura-header">
+        <div class="empresa-info">
+            <h1>SISTEMAS ELIAS S.A.</h1>
+            <p>Soluciones Informáticas & Desarrollo</p>
+            <p>Villarrica, Paraguay</p>
+        </div>
+        <div class="factura-meta">
+            <p><strong>RUC:</strong> 80012345-6</p>
+            <p><strong>FACTURA N°:</strong> 001-001-000045</p>
+        </div>
+    </div>
+
+    <div class="cliente-display">
+        <p><strong>Cliente:</strong> <span id="disp-nombre">---</span></p>
+        <p><strong>RUC/CI:</strong> <span id="disp-ruc">---</span></p>
+        <p><strong>Fecha:</strong> <span id="disp-fecha">---</span></p>
+    </div>
+
+    <table class="tabla-factura-final">
+        <thead>
+            <tr>
+                <th>Descripción</th>
+                <th class="text-right">Cant.</th>
+                <th class="text-right">Precio Unit.</th>
+                <th class="text-right">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-factura-final">
+            </tbody>
+    </table>
+
+    <div class="totales-container">
+        <p>Subtotal General: <span id="total-sub">0.00</span></p>
+        <p>IVA (10%): <span id="total-iva">0.00</span></p>
+        <hr>
+        <h3>TOTAL A PAGAR: <span id="total-final">0.00</span></h3>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

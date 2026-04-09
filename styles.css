@@ -1,0 +1,32 @@
+/* Estilos Generales */
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+.main-container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+
+/* Formulario e Inputs */
+.form-group { display: flex; gap: 10px; margin-bottom: 20px; }
+input { padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+th { background: #3498db; color: white; padding: 10px; text-align: left; }
+td { padding: 10px; border-bottom: 1px solid #eee; }
+
+/* Botones */
+button { cursor: pointer; border: none; border-radius: 4px; padding: 10px 15px; font-weight: bold; }
+.btn-add { background: #27ae60; color: white; }
+.btn-print { background: #34495e; color: white; margin-left: 10px; }
+.btn-del { background: #e74c3c; color: white; }
+
+/* Estilo de la Factura Final */
+#factura { padding: 40px; background: white; display: none; } /* Oculto en pantalla normal */
+.factura-header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; margin-bottom: 20px; }
+.text-right { text-align: right; }
+.totales-container { text-align: right; margin-top: 30px; }
+
+/* REGLA DE ORO: IMPRESIÓN */
+@media print {
+    .no-print { display: none !important; } /* Oculta formulario y botones */
+    #factura { display: block !important; } /* Muestra solo la factura limpia */
+    
+    body { background: white; padding: 0; }
+    #factura { border: none; width: 100%; }
+}
